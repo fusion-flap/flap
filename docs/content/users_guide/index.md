@@ -22,6 +22,20 @@ Additional illustrative examples are available in the [Examples Gallery](../auto
 
 FLAP can be adapted to the local environment using a configuration file. When flap is imported the default configuration file `flap_defaults.cfg` is loaded from the working directory. If the file is not found a warning is printed. A configuration file can also be read explicitly using the [](#flap.config.read) function.
 
+
+The working directory can be set in spyder on the top right corner of the window. For vscode open the working directory. Then in File-->Preferences--> Settings select workspace and click the icon ![ json settings file](image.png) in the top right corner of this settings window. This opens a json file. Enter the following:
+
+    {
+        "python-envs.pythonProjects": [
+        {
+            "path": ".",
+            "envManager": "ms-python.python:conda",
+            "packageManager": "ms-python.python:conda"
+            "terminal.integrated.cwd": "${workspaceFolder}"
+        }
+        ]
+    }
+
 The configuration file is a windows-style configuration file consisting of sections and elements. Sections start with their name in `[]`. The
 elements follow on individual lines. The name of the element and the value is separated by `=`. Space can be used in both the section names and element names. Lowercase and uppercase characters are different. Usually names start with upper case but this is not a requirement. An example:
 

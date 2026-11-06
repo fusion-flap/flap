@@ -9,7 +9,7 @@
         <title>FLAP Version 1.21 User’s Guide - FLAP documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=354aac6f" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../_static/myst_sphinx_gallery.css?v=92de7a9e" />
@@ -299,6 +299,19 @@
 <section id="configuration">
 <h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading">¶</a></h2>
 <p>FLAP can be adapted to the local environment using a configuration file. When flap is imported the default configuration file <code class="docutils literal notranslate"><span class="pre">flap_defaults.cfg</span></code> is loaded from the working directory. If the file is not found a warning is printed. A configuration file can also be read explicitly using the <a class="reference internal" href="../flap.config.html#flap.config.read" title="flap.config.read"><code class="xref myst py py-func docutils literal notranslate"><span class="pre">flap.config.read</span></code></a> function.</p>
+<p>The working directory can be set in spyder on the top right corner of the window. For vscode open the working directory. Then in File–&gt;Preferences–&gt; Settings select workspace and click the icon <img alt=" json settings file" src="../_images/image.png" /> in the top right corner of this settings window. This opens a json file. Enter the following:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>{
+    &quot;python-envs.pythonProjects&quot;: [
+    {
+        &quot;path&quot;: &quot;.&quot;,
+        &quot;envManager&quot;: &quot;ms-python.python:conda&quot;,
+        &quot;packageManager&quot;: &quot;ms-python.python:conda&quot;
+        &quot;terminal.integrated.cwd&quot;: &quot;${workspaceFolder}&quot;
+    }
+    ]
+}
+</pre></div>
+</div>
 <p>The configuration file is a windows-style configuration file consisting of sections and elements. Sections start with their name in <code class="docutils literal notranslate"><span class="pre">[]</span></code>. The
 elements follow on individual lines. The name of the element and the value is separated by <code class="docutils literal notranslate"><span class="pre">=</span></code>. Space can be used in both the section names and element names. Lowercase and uppercase characters are different. Usually names start with upper case but this is not a requirement. An example:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[PS]
