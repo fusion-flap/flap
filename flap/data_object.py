@@ -1692,10 +1692,22 @@ class DataObject:
                     # Regular slice is possible only with a single interval
                     and ((slicing.step is None) and (len(slicing.start) == 1) or
                         (slicing.step is not None) and (slicing.number == 1))):
-                    if (slicing_coord.step[0] > 0):
-                        regular_slice = slice(slicing.start[0], slicing.stop[0], slicing_coord.step[0])
+                    # 2026-12-31 Joy Ziteng https://github.com/fusion-flap/flap
+                    # Issue #11: a regular Intervals object (step and number
+                    # given) stores start/stop as scalars, while an irregular
+                    # one stores 1D arrays — subscripting [0] on the scalars
+                    # raised "TypeError: 'int' object is not subscriptable"
+                    # before any plotting could happen.
+                    if (slicing.step is not None):
+                        _int_start = slicing.start
+                        _int_stop = slicing.stop
                     else:
-                        regular_slice = slice(slicing.stop[0], slicing.start[0], slicing_coord.step[0])
+                        _int_start = slicing.start[0]
+                        _int_stop = slicing.stop[0]
+                    if (slicing_coord.step[0] > 0):
+                        regular_slice = slice(_int_start, _int_stop, slicing_coord.step[0])
+                    else:
+                        regular_slice = slice(_int_stop, _int_start, slicing_coord.step[0])
             else:
                 if ((type(slicing) is DataObject) and
                     (slicing.data_unit.name != slicing_coord.unit.name)):
